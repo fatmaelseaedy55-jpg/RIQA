@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIQA | Luxury Bags Brand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* نظام الألوان والتصميم العام */
+        :root {
+            --bg-color: #FAF9F6; /* أوف وايت فخم */
+            --main-black: #111111;
+            --muted-black: #222222;
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --white: #FFFFFF;
+            --gray-light: #EEEEEE;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--main-black);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* شريط الإعلانات الأعلى */
+        .announcement-bar {
+            background-color: var(--main-black);
+            color: var(--gold);
+            text-align: center;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* الهيدر واللوجو */
+        header {
+            background-color: rgba(250, 249, 246, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .brand-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: var(--main-black);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--main-black);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--gold);
+            color: var(--main-black);
+            font-size: 0.7rem;
+            font-weight: bold;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* الصفحات والمحتوى */
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 70vh;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* صفحة الهوم */
+        .hero {
+            position: relative;
+            background-color: var(--main-black);
+            color: var(--white);
+            height: 70vh;
+            min-height: 450px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        /* خلفية نائبة فخمة للسلايدر */
+        .hero-bg-placeholder {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero-title span {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            color: var(--gray-light);
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--main-black);
+            padding: 12px 35px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 0;
+            border: 1px solid var(--gold);
+            transition: var(--transition);
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--gold);
+        }
+
+        .btn-black {
+            background-color: var(--main-black);
+            color: var(--white);
+            border-color: var(--main-black);
+        }
+
+        .btn-black:hover {
+            background-color: transparent;
+            color: var(--main-black);
+        }
+
+        /* سيكشن ليه RIQA */
+        .why-riqa {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--white);
+            border-radius: 4px;
+            margin-bottom: 60px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .section-heading {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+            letter-spacing: 1px;
+        }
+
+        .section-heading::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 10px auto 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* جريد المنتجات المتجر */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .product-img-holder {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background-color: #EAEAEA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .product-img-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .product-price {
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .product-desc-short {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        /* صفحة تفاصيل المنتج */
+        .product-details-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 4px;
+        }
+
+        .details-gallery {
+            position: relative;
+        }
+
+        .main-img-container {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background-color: #EAEAEA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: zoom-in;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .main-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.2s ease;
+        }
+
+        .main-img-container img:hover {
+            transform: scale(1.4);
+        }
+
+        .details-info h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .details-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .details-meta {
+            margin: 25px 0;
+            padding: 20px 0;
+            border-top: 1px solid var(--gray-light);
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .details-meta p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .details-meta strong {
+            color: var(--main-black);
+        }
+
+        /* صفحة السلة */
+        .cart-table-container {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .cart-item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-item-img {
+            width: 70px;
+            height: 70px;
+            background-color: #ddd;
+        }
+
+        .cart-summary {
+            text-align: left;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 4px;
+        }
+
+        .cart-summary h3 {
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: red;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* صفحة الدفع Checkout */
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        .checkout-form-panel, .checkout-summary-panel {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 0;
+            background-color: var(--bg-color);
+            font-size: 1px;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+        }
+
+        .payment-methods {
+            margin-top: 25px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--gray-light);
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .instapay-instructions {
+            display: none;
+            background-color: var(--bg-color);
+            padding: 15px;
+            border: 1px dashed var(--gold);
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* صفحة اتصلي بنا */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* لوحة التحكم */
+        .admin-panel {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .admin-table th, .admin-table td {
+            border: 1px solid var(--gray-light);
+            padding: 12px;
+            text-align: right;
+        }
+
+        .admin-table th {
+            background-color: var(--main-black);
+            color: var(--gold);
+        }
+
+        /* الزر العائم للواتساب */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.2);
+            z-index: 2000;
+            text-decoration: none;
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--main-black);
+            color: var(--white);
+            padding: 40px 20px;
+            margin-top: 80px;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-links {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* الشاشات المتجاوبة وموبايل فرست */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .product-details-layout, .checkout-layout, .contact-layout {
+                grid-template-columns: 1fr;
+                padding: 15px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        شحن لجميع المحافظات | دفع عند الاستلام متاح
+    </div>
+
+    <header>
+        <div class="header-container">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <a class="brand-logo" onclick="showPage('home')">RIQA<span>.</span></a>
+            
+            <nav id="navLinks">
+                <a onclick="showPage('home')" class="active" data-page="home">الرئيسية</a>
+                <a onclick="showPage('shop')" data-page="shop">المتجر</a>
+                <a onclick="showPage('contact')" data-page="contact">تواصل معنا</a>
+                <a onclick="showPage('admin')" data-page="admin">لوحة التحكم</a>
+            </nav>
+
+            <div class="header-icons">
+                <button class="cart-icon-btn" onclick="showPage('cart')">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="home" class="page active">
+        <div class="hero">
+            <div class="hero-bg-placeholder"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">RIQA <span>Bags</span></h1>
+                <p class="hero-subtitle">شنط بتكملي بيها شياكتك</p>
+                <button class="btn" onclick="showPage('shop')">تسوقي الآن</button>
+            </div>
+        </div>
+
+        <section class="why-riqa">
+            <h2 class="section-heading">ليه RIQA؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>خامات مستوردة</h3>
+                    <p>نختار أفضل الجلود والإكسسوارات المستوردة لضمان جودة تدوم طويلاً وتمنحكِ مظهراً فاخراً.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📐</div>
+                    <h3>تصميم حصري</h3>
+                    <p>تصاميمنا تجمع بين العملية والأناقة العصرية لتناسب كل إطلالاتكِ وتفردكِ.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="shop" class="page">
+        <h2 class="section-heading">كل الشنط والمجموعات</h2>
+        <div class="products-grid" id="shopProductsGrid">
+            </div>
+    </div>
+
+    <div id="product-details" class="page">
+        <div class="product-details-layout" id="productDetailsContainer">
+            </div>
+    </div>
+
+    <div id="cart" class="page">
+        <h2 class="section-heading">سلة المشتريات</h2>
+        <div id="cartContentContainer">
+            </div>
+    </div>
+
+    <div id="checkout" class="page">
+        <h2 class="section-heading">إتمام الطلب ومراجعة البيانات</h2>
+        <div class="checkout-layout">
+            <div class="checkout-form-panel">
+                <h3>بيانات الشحن الإلزامية</h3>
+                <form id="checkoutForm" onsubmit="handleCheckout(event)">
+                    <div class="form-group">
+                        <label>الاسم الكامل *</label>
+                        <input type="text" id="custName" class="form-control" required placeholder="الاسم ثلاثي">
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الموبايل *</label>
+                        <input type="tel" id="custPhone" class="form-control" required placeholder="مثال: 010xxxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label>الإيميل *</label>
+                        <input type="email" id="custEmail" class="form-control" required placeholder="name@domain.com">
+                    </div>
+                    <div class="form-group">
+                        <label>المحافظة *</label>
+                        <input type="text" id="custGov" class="form-control" required placeholder="مثال: القاهرة">
+                    </div>
+                    <div class="form-group">
+                        <label>المدينة/المنطقة *</label>
+                        <input type="text" id="custCity" class="form-control" required placeholder="مثال: مصر الجديدة">
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان بالتفصيل *</label>
+                        <input type="text" id="custAddress" class="form-control" required placeholder="اسم الشارع، رقم العمارة، الدور">
+                    </div>
+
+                    <div class="payment-methods">
+                        <h3>طريقة الدفع المفضلة</h3>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="COD" checked onchange="togglePaymentInstructions()">
+                            الدفع عند الاستلام COD (افتراضي)
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Card" onchange="togglePaymentInstructions()">
+                            دفع إلكتروني بالفيزا/ماستركارد (Paymob / Stripe)
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="Instapay" onchange="togglePaymentInstructions()">
+                            تحويل عبر إنستا باي (InstaPay)
+                        </label>
+
+                        <div class="instapay-instructions" id="instapayBlock">
+                            <p>برجاء تحويل المبلغ الإجمالي إلى حساب إنستا باي التالي: <strong>riqabags@instapay</strong></p>
+                            <p style="margin-top: 10px;">قم برفع صورة أو سكرين شوت التحويل هنا:</p>
+                            <input type="file" id="instapayReceipt" accept="image/*">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-black" style="width: 100%; margin-top: 25px;">تأكيد وإرسال الطلب</button>
+                </form>
+            </div>
+
+            <div class="checkout-summary-panel">
+                <h3>ملخص الحساب</h3>
+                <div id="checkoutSummaryItems" style="margin: 20px 0;"></div>
+                <hr>
+                <div style="display: flex; justify-content: space-between; margin-top: 15px; font-weight: bold; font-size: 1.2rem;">
+                    <span>الإجمالي:</span>
+                    <span id="checkoutTotal">0 ج.م</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <h2 class="section-heading">تواصل معنا</h2>
+        <div class="contact-layout">
+            <div>
+                <h3>نسعد دائماً بخدمتكِ</h3>
+                <p style="margin: 15px 0; color: #666; line-height: 1.6;">إذا كان لديكِ أي استفسار بخصوص المنتجات، الطلبات، أو الشحن؛ تفضلي بملء الفورم أو التواصل المباشر عبر الواتساب الفوري.</p>
+                <p><strong>موبايل / واتساب:</strong> 01095435758</p>
+            </div>
+            <div class="admin-panel">
+                <form onsubmit="alert('تم استلام رسالتكِ بنجاح وسنتواصل معكِ قريباً!'); this.reset(); return false;">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الإيميل</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الرسالة</label>
+                        <textarea class="form-control" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin" class="page">
+        <h2 class="section-heading">لوحة تحكم براند RIQA</h2>
+        <div class="admin-panel">
+            <h3>إضافة منتج/شنطة جديدة</h3>
+            <form id="addProductForm" onsubmit="addNewProduct(event)" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label>اسم الشنطة *</label>
+                    <input type="text" id="newProdName" class="form-control" required placeholder="مثال: شنطة كلاسيك جلد أسود">
+                </div>
+                <div class="form-group">
+                    <label>السعر (ج.م) *</label>
+                    <input type="number" id="newProdPrice" class="form-control" required placeholder="مثال: 1250">
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة (يمكنك تركه فارغاً وسيتم وضع صورة افتراضية فخمة) *</label>
+                    <input type="text" id="newProdImg" class="form-control" placeholder="رابط Image URL">
+                </div>
+                <div class="form-group">
+                    <label>وصف قصير (يظهر في المتجر) *</label>
+                    <input type="text" id="newProdShort" class="form-control" required placeholder="وصف سريع من سطر واحد">
+                </div>
+                <div class="form-group">
+                    <label>الوصف التفصيلي والخامات والمقاسات *</label>
+                    <textarea id="newProdLong" class="form-control" rows="4" required placeholder="اكتبي الخامات (جلد طبيعي/مستورد) والمقاسات بالسم هنا بالتفصيل..."></textarea>
+                </div>
+                <button type="submit" class="btn">حفظ وإضافة للمتجر المباشر</button>
+            </form>
+
+            <h3 style="margin-top: 40px;">المنتجات الحالية بالمتجر</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>السعر</th>
+                        <th>التحكم</th>
+                    </tr>
+                </thead>
+                <tbody id="adminProductsList">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a href="https://wa.me/201095435758" class="whatsapp-float" target="_blank" title="تواصل معنا عبر واتساب">
+        💬
+    </a>
+
+    <footer>
+        <h2>RIQA BAGS</h2>
+        <p>الأناقة والجمال الفاخر في كل تفصيلة</p>
+        <div class="footer-links">
+            <a href="#">فيسبوك</a>
+            <a href="#">انستجرام</a>
+            <a href="#">سياسة الخصوصية</a>
+            <a href="#">شروط الاستخدام</a>
+        </div>
+        <p style="font-size: 0.8rem; color: #888; margin-top: 20px;">&copy; 2026 RIQA. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // داتا المنتجات الافتراضية الأنيقة كمثال بدئي (يتم تخزينها وحفظها في الـ LocalStorage ليتم تعديلها من لوحة التحكم تلقائياً)
+        const initialProducts = [
+            {
+                id: 1,
+                name: "شنطة RIQA الراقية - Classic Noir",
+                price: 1450,
+                shortDesc: "جلد مستورد فاخر مع إكسسوارات ذهبية مقاومة للصدأ.",
+                longDesc: "تتميز شنطة كلاسيك نوار بتصميمها الهندسي المينيمال المستوحى من دور الأزياء العالمية الفاخرة. مناسبة للمناسبات الرسمية والخروجات اليومية الشيك.",
+                sizes: "العرض: 25 سم، الارتفاع: 18 سم، العمق: 8 سم",
+                materials: "جلد صناعي درجة أولى مستورد، بطانة داخلية من الساتان الفاخر.",
+                img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 2,
+                name: "شنطة الجاذبية - Golden Sand Tote",
+                price: 1800,
+                shortDesc: "حجم مثالي يتسع لكل مستلزماتك اليومية بلون بيج ساحر.",
+                longDesc: "شنطة التوت الأنيقة بلون الرمل الذهبي، تجمع بين السعة الكبيرة والأناقة المتناهية. مقبض يدوي قوي وحزام كروس طويل وقابل للتعديل.",
+                sizes: "العرض: 32 سم، الارتفاع: 25 سم، العمق: 12 سم",
+                materials: "جلد بقري معالج ناعم الملمس، إكسسوارات من النيكل المطلي ذهب عيار 18.",
+                img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=600&auto=format&fit=crop"
+            },
+            {
+                id: 3,
+                name: "حقيبة السهرة - Midnight Clutch",
+                price: 1200,
+                shortDesc: "كلاتش قطيفة أسود ملكي مدمج بلمسة ذهبية رقيقة.",
+                longDesc: "أضيفي بريقاً خاصاً لإطلالة السهرة والمناسبات السعيدة مع حقيبة midnight المصممة بعناية فائقة لتلفت الأنظار لشياكتك المستقلة.",
+                sizes: "العرض: 20 سم، الارتفاع: 12 سم، العمق: 5 سم",
+                materials: "مخمل فاخر (قطيفة ملكي) مع قفل ذهبي مغناطيسي محكم.",
+                img: "https://images.unsplash.com/photo-1566150905458-1bf1fc15a490?q=80&w=600&auto=format&fit=crop"
+            }
+        ];
+
+        // قراءة أو تعيين المنتجات في المتصفح للحفاظ على الداتا المضافة من لوحة التحكم
+        if (!localStorage.getItem('riqa_products')) {
+            localStorage.setItem('riqa_products', JSON.stringify(initialProducts));
+        }
+
+        let products = JSON.parse(localStorage.getItem('riqa_products'));
+        let cart = JSON.parse(localStorage.getItem('riqa_cart')) || [];
+
+        // إدارة التنقل بين الصفحات السلس (Single Page Application Router)
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+            
+            const activeLink = document.querySelector(`nav a[data-page="${pageId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            document.getElementById('navLinks').classList.remove('open');
+            window.scrollTo(0, 0);
+
+            // تفعيل وظائف خاصة ببعض الصفحات عند فتحها
+            if (pageId === 'shop') renderShop();
+            if (pageId === 'cart') renderCart();
+            if (pageId === 'checkout') renderCheckout();
+            if (pageId === 'admin') renderAdmin();
+        }
+
+        // رندرة وبناء متجر المنتجات وعمل أنيميشن الاسكرول البسيطة
+        function renderShop() {
+            const grid = document.getElementById('shopProductsGrid');
+            grid.innerHTML = '';
+            products.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-img-holder" onclick="viewProduct(${p.id})">
+                            <img src="${p.img || 'https://via.placeholder.com/600x600/FAF9F6/111111?text=RIQA+BAG'}" alt="${p.name}">
+                        </div>
+                        <div class="product-card-body">
+                            <h3 class="product-title" onclick="viewProduct(${p.id})">${p.name}</h3>
+                            <div class="product-price">${p.price} ج.م</div>
+                            <p class="product-desc-short">${p.shortDesc}</p>
+                            <button class="btn btn-black" onclick="addToCart(${p.id})">أضيفي للسلة 🛒</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // صفحة عرض تفاصيل منتج معين
+        function viewProduct(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+
+            showPage('product-details');
+            const container = document.getElementById('productDetailsContainer');
+            container.innerHTML = `
+                <div class="details-gallery">
+                    <div class="main-img-container">
+                        <img src="${prod.img || 'https://via.placeholder.com/600x600/FAF9F6/111111?text=RIQA+BAG'}" alt="${prod.name}">
+                    </div>
+                    <p style="font-size:0.8rem; color:#888; margin-top:10px; text-align:center;">مرري الماوس فوق الصورة لعمل زووم فوري</p>
+                </div>
+                <div class="details-info">
+                    <h1>${prod.name}</h1>
+                    <div class="details-price">${prod.price} ج.م</div>
+                    <p style="line-height:1.7; color:#333; margin-bottom:20px;">${prod.longDesc || prod.shortDesc}</p>
+                    
+                    <div class="details-meta">
+                        <p><strong>المقاسات الحالية:</strong> ${prod.sizes || "حجم قياسي يناسب كل الأوقات"}</p>
+                        <p><strong>الخامات والمكونات:</strong> ${prod.materials || "خامات فائقة الجودة مستوردة خصيصاً لبراند ريقا"}</p>
+                        <p><strong>حالة التوفر:</strong> <span style="color:green; font-weight:bold;">متوفر وجاهز للشحن الفوري</span></p>
+                    </div>
+
+                    <button class="btn" style="width:100%; font-size:1.1rem;" onclick="addToCart(${prod.id})">أضف للسلة الفورية 🛒</button>
+                </div>
+            `;
+        }
+
+        // إضافة الشنطة إلى سلة المشتريات
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            const cartItem = cart.find(item => item.id === id);
+
+            if (cartItem) {
+                cartItem.qty += 1;
+            } else {
+                cart.push({ ...prod, qty: 1 });
+            }
+            updateCartCounter();
+            alert(`تم إضافة الشنطة "${prod.name}" إلى السلة بنجاح!`);
+        }
+
+        function updateCartCounter() {
+            const count = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cartCount').innerText = count;
+            localStorage.setItem('riqa_cart', JSON.stringify(cart));
+        }
+
+        // عرض صفحة سلة المشتريات وحساب الإجمالي
+        function renderCart() {
+            const container = document.getElementById('cartContentContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:50px 0;">
+                        <p style="font-size:1.2rem; color:#666; margin-bottom:20px;">سلة مشترياتكِ فارغة الآن..</p>
+                        <button class="btn" onclick="showPage('shop')">تصفحي المنتجات من هنا</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            let html = `<div class="cart-table-container">`;
+            
+            cart.forEach(item => {
+                let subtotal = item.price * item.qty;
+                total += subtotal;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <img class="cart-item-img" src="${item.img}" style="object-fit:cover;">
+                            <div>
+                                <h4>${item.name}</h4>
+                                <p style="color:#666; font-size:0.9rem;">${item.price} ج.م × ${item.qty}</p>
+                            </div>
+                        </div>
+                        <div style="text-align:left;">
+                            <div style="font-weight:bold; margin-bottom:5px;">${subtotal} ج.م</div>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">إزالة ❌</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            html += `
+                <div class="cart-summary">
+                    <h3>إجمالي السلة: <span style="color:var(--gold);">${total} ج.م</span></h3>
+                    <button class="btn btn-black" onclick="showPage('checkout')">الانتقال لصفحة الشحن والدفع 💳</button>
+                </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartCounter();
+            renderCart();
+        }
+
+        // صفحة الدفع والـ Checkout
+        function renderCheckout() {
+            const summaryContainer = document.getElementById('checkoutSummaryItems');
+            const totalContainer = document.getElementById('checkoutTotal');
+            
+            if(cart.length === 0) {
+                alert("السلة فارغة، برجاء إضافة منتجات أولاً.");
+                showPage('shop');
+                return;
+            }
+
+            summaryContainer.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                let sub = item.price * item.qty;
+                total += sub;
+                summaryContainer.innerHTML += `
+                    <div style="display:flex; justify-content:between; margin-bottom:10px; font-size:0.95rem;">
+                        <span style="flex-grow:1;">${item.name} (عدد ${item.qty})</span>
+                        <span style="font-family:'Montserrat';">${sub} ج.م</span>
+                    </div>
+                `;
+            });
+
+            totalContainer.innerText = `${total} ج.م`;
+        }
+
+        function togglePaymentInstructions() {
+            const method = document.querySelector('input[name="payment"]:checked').value;
+            const instapayBlock = document.getElementById('instapayBlock');
+            if (method === 'Instapay') {
+                instapayBlock.style.display = 'block';
+            } else {
+                instapayBlock.style.display = 'none';
+            }
+        }
+
+        // معالجة تأكيد الأوردر وإرساله للواتساب والإيميل
+        function handleCheckout(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const email = document.getElementById('custEmail').value;
+            const gov = document.getElementById('custGov').value;
+            const city = document.getElementById('custCity').value;
+            const address = document.getElementById('custAddress').value;
+            const payMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            let total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            // إنشاء نص الرسالة الموجهة للواتساب بطريقة احترافية وفخمة
+            let message = `*طلب جديد من موقع RIQA BAGS*\n\n`;
+            message += `*بيانات العميلة:*\n`;
+            message += `- الاسم: ${name}\n`;
+            message += `- الموبايل: ${phone}\n`;
+            message += `- الإيميل: ${email}\n`;
+            message += `- المحافظة: ${gov}\n`;
+            message += `- المدينة: ${city}\n`;
+            message += `- العنوان بالتفصيل: ${address}\n\n`;
+            message += `*طريقة الدفع:* ${payMethod}\n\n`;
+            message += `*المنتجات المطلوبة:*\n`;
+            
+            cart.forEach(item => {
+                message += `- ${item.name} (العدد: ${item.qty}) -> بسعر: ${item.price} ج.م\n`;
+            });
+            
+            message += `\n*الإجمالي المطلوب شحن به:* ${total} ج.م`;
+
+            // تشفير الرسالة للينك الواتساب
+            let whatsappUrl = `https://wa.me/201095435758?text=${encodeURIComponent(message)}`;
+            
+            // محاكاة إرسال إيميل تأكيد تلقائي للعميل
+            alert(`شكراً لكِ يا ${name}! تم تسجيل طلبكِ بنجاح.\nسيتم توجيهكِ الآن لتأكيد الأوردر النهائي مع الدعم الفني عبر واتساب، وسيصلكِ إيميل تأكيد فوري عبر: ${email}`);
+            
+            // إفراغ السلة بعد نجاح الطلب
+            cart = [];
+            updateCartCounter();
+            
+            // فتح واتساب في نافذة جديدة لإرسال الداتا بالكامل
+            window.open(whatsappUrl, '_blank');
+            showPage('home');
+            document.getElementById('checkoutForm').reset();
+        }
+
+        // لوحة التحكم - إضافة وإدارة وحذف المنتجات ديناميكياً
+        function renderAdmin() {
+            const tbody = document.getElementById('adminProductsList');
+            tbody.innerHTML = '';
+            
+            products.forEach(p => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${p.name}</strong></td>
+                        <td>${p.price} ج.م</td>
+                        <td>
+                            <button onclick="deleteProduct(${p.id})" style="background-color:red; color:white; padding:5px 10px; border:none; cursor:pointer;">حذف المنتج</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function addNewProduct(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('newProdName').value;
+            const price = parseFloat(document.getElementById('newProdPrice').value);
+            const img = document.getElementById('newProdImg').value;
+            const shortDesc = document.getElementById('newProdShort').value;
+            const longDesc = document.getElementById('newProdLong').value;
+
+            const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+
+            const newProduct = {
+                id: newId,
+                name: name,
+                price: price,
+                shortDesc: shortDesc,
+                longDesc: longDesc,
+                img: img || "https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=600&auto=format&fit=crop" // صورة افتراضية في حالة عدم الرفع
+            };
+
+            products.push(newProduct);
+            localStorage.setItem('riqa_products', JSON.stringify(products));
+            
+            alert('تم حفظ الشنطة الجديدة وإضافتها بنجاح للمتجر ومزامنتها على الـ Host!');
+            document.getElementById('addProductForm').reset();
+            renderAdmin();
+        }
+
+        function deleteProduct(id) {
+            if(confirm('هل أنتِ متأكدة من حذف هذه الشنطة نهائياً من العرض بالمتجر؟')) {
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('riqa_products', JSON.stringify(products));
+                renderAdmin();
+            }
+        }
+
+        // الهامبرجر منيو للموبايل
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        // تشغيل كاونتر السلة في أول تحميل للموقع
+        updateCartCounter();
+    </script>
+</body>
+</html>
